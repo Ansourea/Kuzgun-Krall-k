@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kuzgun Krallık</title>
+<meta name="claude:search" content="Ortaçağ krallığında geçen, tarayıcıda oynanan üç boyutlu aksiyon rol yapma oyunu. Beş sınıftan biriyle canavar sürülerini biçer, metin taşlarını kırar, eşyanı +9'a kadar yükseltir, at biner, boss keser ve görev yaparsın. Surlu şehir, kale, köy, ork vadisi, mezarlık ve mahzen var. Metin2 tarzı, tek kişilik, medieval action RPG.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Grenze+Gotisch:wght@500;700&display=swap">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script>
+// Büyük dosyalar kodun inmesini beklemeden istenir
+window.ONCE = {}; for (const a of ['simge', 'dunya', 'dunya-ag', 'kisi', 'kisi-ag']) { const y = 'veri/' + a + '.json'; (ONCE[y] = fetch(y)).catch(() => {}); }
+</script>
+<link rel="modulepreload" href="lib/three.core.js">
+<link rel="modulepreload" href="lib/three.module.js">
+<link rel="modulepreload" href="lib/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="lib/postprocessing/MaskPass.js">
+<link rel="modulepreload" href="lib/postprocessing/OutputPass.js">
+<link rel="modulepreload" href="lib/postprocessing/Pass.js">
+<link rel="modulepreload" href="lib/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="lib/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="lib/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="lib/shaders/CopyShader.js">
+<link rel="modulepreload" href="lib/shaders/LuminosityHighPassShader.js">
+<link rel="modulepreload" href="lib/shaders/OutputShader.js">
+<link rel="modulepreload" href="oyun/an.js">
+<link rel="modulepreload" href="oyun/ana.js">
+<link rel="modulepreload" href="oyun/arayuz.js">
+<link rel="modulepreload" href="oyun/belirgin.js"><link rel="modulepreload" href="oyun/ogret.js">
+<link rel="modulepreload" href="oyun/canli.js">
+<link rel="modulepreload" href="oyun/cekirdek.js">
+<link rel="modulepreload" href="oyun/denge.js">
+<link rel="modulepreload" href="oyun/devam.js">
+<link rel="modulepreload" href="oyun/donanim.js">
+<link rel="modulepreload" href="oyun/dunya.js">
+<link rel="modulepreload" href="oyun/efekt.js">
+<link rel="modulepreload" href="oyun/gorev.js">
+<link rel="modulepreload" href="oyun/gun.js">
+<link rel="modulepreload" href="oyun/hayvan.js">
+<link rel="modulepreload" href="oyun/glb.js">
+<link rel="modulepreload" href="oyun/kurt.js">
+<link rel="modulepreload" href="lib/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="lib/utils/SkeletonUtils.js">
+<link rel="modulepreload" href="lib/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="oyun/kayit.js">
+<link rel="modulepreload" href="oyun/kisi.js">
+<link rel="modulepreload" href="oyun/hareket.js">
+<link rel="modulepreload" href="oyun/kural/sans.js">
+<link rel="modulepreload" href="oyun/kural/hasar.js">
+<link rel="modulepreload" href="oyun/kural/ganimet.js">
+<link rel="modulepreload" href="oyun/ortam.js">
+<link rel="modulepreload" href="oyun/olay.js">
+<link rel="modulepreload" href="oyun/tepki.js">
+<link rel="modulepreload" href="oyun/oyun.js">
+<link rel="modulepreload" href="oyun/profil.js">
+<link rel="modulepreload" href="oyun/ses.js">
+<link rel="modulepreload" href="oyun/uzakagac.js">
+<link rel="modulepreload" href="oyun/veri.js">
+<link rel="modulepreload" href="oyun/yol.js">
+<link rel="modulepreload" href="oyun/yolboyu.js">
+<link rel="modulepreload" href="oyun/kamp.js">
+<link rel="modulepreload" href="oyun/magara.js">
+<link rel="modulepreload" href="oyun/sovalye.js">
+</head>
+<body>
+<canvas id="sahne"></canvas><canvas id="ust"></canvas>
+<div id="yukle"><div class="yk"><h1>Kuzgun Krallık</h1><div class="cubuk"><i id="ykc"></i></div><p id="yky">Surlar örülüyor…</p></div></div>
+<div id="menu" hidden></div>
+<button id="sus"></button>
+<div id="hud" hidden>
+  <div id="kisi"><div id="svk">1</div><div><b id="kad"></b><div class="bar can"><i id="hpb"></i><span id="hpy"></span></div><div class="bar man"><i id="mpb"></i><span id="mpy"></span></div><div id="etk"></div></div></div>
+  <div id="hedef" hidden><b id="had"></b><div class="bar can"><i id="hhp"></i><span id="hhy"></span></div></div>
+  <div id="sag"><div id="hrt"><canvas id="mini" width="180" height="180"></canvas><b id="bol"></b></div><div id="takip"></div></div>
+  <div id="log"></div>
+  <div id="alt"><div id="yuva"></div><div id="tp"><i id="tpb"></i><span id="tpy"></span></div></div>
+  <nav id="dug"></nav>
+  <div id="etkil" hidden></div>
+  <div id="dok" hidden><div id="cub"><i></i></div><button data-b="vur" class="vur"></button><button data-b="0"></button><button data-b="1"></button><button data-b="2"></button><button data-b="3"></button><button data-b="kac"></button><button data-b="e"></button></div>
+</div>
+<div id="buyuk"></div><div id="panel" hidden></div><div id="soz" hidden></div><div id="olum" hidden></div><div id="kara"></div>
+<script>
+window.acilmadi = m => { const y = document.getElementById("yky"); y.textContent = m || "Dosyalar gelmedi, bağlantı kopmuş olabilir."; if (!document.getElementById("ykt")) { const b = document.createElement("button"); b.id = "ykt"; b.className = "iyi"; b.textContent = "Yeniden dene"; b.onclick = () => location.reload(); y.after(b); } };
+</script>
+<script type="module" src="oyun/ana.js" onerror="acilmadi()"></script>
+</body>
+</html>
